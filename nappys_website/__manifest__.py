@@ -1,6 +1,6 @@
 {
     'name': 'Nappy’s Minimart — Website & Shop',
-    'version': '19.0.1.2.2',
+    'version': '19.0.1.2.3',
     'summary': 'Community minimart website, live Odoo shop and red-and-gold branding',
     'category': 'Website/eCommerce',
     'author': 'Spxcorp Limited',
@@ -14,6 +14,9 @@
     ],
     'assets': {
         'point_of_sale._assets_pos': [
+            # Native product tax tags are normally backend-only. Load the
+            # original widget for both tax fields in the full POS editor.
+            'account/static/src/components/many2x_tax_tags/many2x_tax_tags.js',
             'nappys_website/static/src/pos/drawer_bridge.js',
             'nappys_website/static/src/pos/drawer.js',
             'nappys_website/static/src/pos/drawer.xml',

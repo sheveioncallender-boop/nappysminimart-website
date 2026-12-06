@@ -4,7 +4,7 @@ A red-and-gold community minimart storefront for La Romaine, Trinidad and Tobago
 
 - **Addon:** `nappys_website`
 - **Apps title:** Nappy’s Minimart — Website & Shop
-- **Version:** `19.0.1.2.2`
+- **Version:** `19.0.1.2.3`
 - **Branch:** `main`
 - **Required Odoo addon:** `website_sale` (Website/eCommerce and its standard dependencies)
 - **Phone / WhatsApp:** +1 868 488-8332 / 18684888332
@@ -115,3 +115,7 @@ Product cards show a prominent currency-formatted unit price using Odoo’s curr
 ### Photo and narrow-card polish — 19.0.1.2.2
 
 Product photos use a plain white background and object-fit contain, without tinting or cropping. Price labels may wrap between currency and amount, never through individual digits.
+
+### Native POS tax selectors — 19.0.1.2.3
+
+Loads Odoo’s existing account many2many_tax_tags widget in the POS asset bundle. Sales Taxes and Purchase Taxes retain their native compact tag selector and Search More behaviour instead of falling back to full relation tables. No tax values, domains, company filters, permissions or tax calculations are changed.

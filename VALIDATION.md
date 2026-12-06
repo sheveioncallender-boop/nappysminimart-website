@@ -1,5 +1,11 @@
 # Validation — 26 November 2026
 
+## POS tax selector correction — 19.0.1.2.3
+
+- Reproduced the display issue in the live Cheese product editor: both tax fields fell back to large relation tables. Discarded the inspection; no product tax values changed.
+- Confirmed Odoo 19 account product views use many2many_tax_tags; its implementation lives in account/static/src/components/many2x_tax_tags/many2x_tax_tags.js. POS supplies its web dependencies but does not normally include this account component. Added that original upstream component to the POS bundle.
+- Addon structural validation passed. Live tag display, selection, removal and discard remain to be verified after CloudPepper deployment.
+
 ## Live verification — 19.0.1.2.1, with visual polish in 19.0.1.2.2
 
 - Live full product form save succeeded for Carnation Evaporated Milk. Changed its colour from automatic to red, observed the second register change from tone 4 to 1 without reload, then restored automatic and observed tone 4 again.

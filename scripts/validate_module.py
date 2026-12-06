@@ -7,6 +7,11 @@ from lxml import etree
 root = Path(__file__).resolve().parents[1]
 module = root / 'nappys_website'
 manifest = ast.literal_eval((module / '__manifest__.py').read_text())
+upstream_assets = {
+    # Supplied by account, an existing transitive POS dependency. Verified
+    # against Odoo 19 source; installation resolves this on the Odoo server.
+    'account/static/src/components/many2x_tax_tags/many2x_tax_tags.js',
+}
 assert manifest['version'].startswith('19.0.')
 assert manifest['depends'] == ['website_sale', 'point_of_sale']
 for path in module.rglob('*.py'):
@@ -23,6 +28,9 @@ for value in manifest['data']:
 for bundle in manifest['assets'].values():
     for value in bundle:
         path = value[-1] if isinstance(value, tuple) else value
+        if path in upstream_assets:
+            print('Upstream Odoo asset (server resolution required):', path)
+            continue
         assert (root / path).is_file(), path
 try:
     import sass
