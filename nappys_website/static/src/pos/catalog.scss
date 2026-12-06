@@ -39,11 +39,29 @@
         border-top: 5px solid var(--nappys-ink) !important;
         box-shadow: 0 2px 2px #35272c17;
         overflow: hidden;
+        &.flex-column { .nappys-card-price { margin-top: auto; } }
 
         .product-content { background: transparent !important; padding: .55rem; }
         .product-name { font-weight: 600; line-height: 1.3; }
         .product-img { background: var(--nappys-tint); }
         .product-img img { mix-blend-mode: multiply; }
+        .nappys-card-price {
+            flex: 0 0 auto;
+            margin: .15rem .45rem .5rem;
+            align-self: center;
+            padding: .3rem .35rem;
+            background: #fff;
+            color: #82172b;
+            border: 1px solid #b88b94;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 800;
+            line-height: 1.25;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+        &:has(.product-cart-qty) .nappys-card-price { margin-bottom: 2rem; }
         &:focus-visible { outline: 3px solid #8c1028; outline-offset: 2px; }
         &:hover { filter: brightness(.96); }
     }

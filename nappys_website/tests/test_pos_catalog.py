@@ -6,6 +6,12 @@ from odoo.tests import TransactionCase, tagged
 
 @tagged('post_install', '-at_install', 'nappys_website')
 class TestPosCatalog(TransactionCase):
+    def test_notification_session_domain_is_searchable(self):
+        # Exercise the real routing query (mocking the notifier itself would
+        # hide the non-stored current_session_id regression).
+        with patch.object(type(self.env['pos.config']), '_notify'):
+            self.env['pos.config']._nappys_notify_catalog([1])
+
     def test_full_native_editor(self):
         view = self.env.ref('nappys_website.pos_product_full_form')
         arch = etree.fromstring(self.env['product.template'].get_view(

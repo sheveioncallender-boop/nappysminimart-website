@@ -121,3 +121,25 @@ test('colours are stable and explicit choices and category grouping take priorit
     assert.notEqual(productTone({ id: 9 }), productTone({ id: 10 }));
     assert.equal(catalogTone(undefined, undefined), 1);
 });
+
+test('card prices follow native tax/pricelist context, single variants and combos', () => {
+    const { screen } = harness();
+    const order = { pricelist_id: { id: 7 }, fiscal_position_id: { id: 3 } };
+    screen.pos.getOrder = () => order;
+    screen.pos.config = { iface_tax_included: 'total' };
+    screen.env = { utils: { formatCurrency: value => `TTD$ ${value.toFixed(2)}` } };
+    let passed;
+    const variant = { getTaxDetails: options => {
+        passed = options;
+        return { total_included: 112.5, total_excluded: 100 };
+    } };
+    const product = { product_variant_ids: [variant] };
+    assert.equal(screen.nappysCardPrice(product), 'TTD$ 112.50');
+    assert.deepEqual(passed.overridedValues, { pricelist: order.pricelist_id, fiscalPosition: order.fiscal_position_id });
+    screen.pos.config.iface_tax_included = 'subtotal';
+    assert.equal(screen.nappysCardPrice(product), 'TTD$ 100.00');
+    const multiVariant = { product_variant_ids: [{}, {}], getTaxDetails: () => ({ total_excluded: 0 }) };
+    assert.equal(screen.nappysCardPrice(multiVariant), 'TTD$ 0.00');
+    const combo = { type: 'combo', getComboTaxDetails: () => ({ total_excluded: 12345.67 }) };
+    assert.equal(screen.nappysCardPrice(combo), 'TTD$ 12345.67');
+});

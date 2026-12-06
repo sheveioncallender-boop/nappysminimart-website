@@ -30,6 +30,23 @@ patch(ProductScreen.prototype, {
         // server-side write permissions. Never grant access or use sudo.
         return this.pos.hasProductCreationAccess && this.pos.cashier?._role !== "minimal";
     },
+    nappysCardPrice(product) {
+        const order = this.pos.getOrder();
+        const options = { overridedValues: {
+            pricelist: order?.pricelist_id || this.pos.config.pricelist_id,
+            fiscalPosition: order?.fiscal_position_id || false,
+        } };
+        // The same native tax/pricelist calculation as Odoo's product info.
+        // Display only: never write a price or alter an existing order line.
+        const details = product.type === "combo"
+            ? product.getComboTaxDetails(options)
+            : (product.product_variant_ids.length === 1
+                ? product.product_variant_ids[0] : product).getTaxDetails(options);
+        const price = details
+            ? details[this.pos.config.iface_tax_included === "total" ? "total_included" : "total_excluded"]
+            : product.getPrice(options.overridedValues.pricelist, 1);
+        return this.env.utils.formatCurrency(price);
+    },
     getProductImage(product) {
         // Odoo already loads image_128 as a size/false flag. Do not show the
         // identical grey placeholder for every product without a photograph.

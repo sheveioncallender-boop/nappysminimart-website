@@ -1,5 +1,12 @@
 # Validation — 26 November 2026
 
+## Live follow-up — 6 December 2026 (19.0.1.2.1)
+
+- Version 19.0.1.2.0 upgraded successfully on Nappy’s. Coloured cards, explicit edit mode, full native form tabs and discard verified in the live POS. No sale was validated.
+- A reversible colour-save check exposed an invalid SQL traversal of the computed current_session_id. The transaction failed and the edit was discarded. 19.0.1.2.1 uses the searchable session_ids relation; a regression transaction test exercises the real query.
+- Added visible unit prices using native tax/pricelist computations and currency formatting. All 17 JavaScript tests pass, including tax-included/excluded, single-variant, zero and combo prices.
+- 19.0.1.2.1 requires CloudPepper deployment, addon upgrade and live save/synchronization/price verification. The Odoo database regression tests remain unrun locally.
+
 ## POS catalogue update — 6 December 2026 (19.0.1.2.0)
 
 - Inspected the signed-in live POS, Create Product form, long-press product information and native Edit Product dialog. Inspection draft line removed; no sale validated or product edit saved.

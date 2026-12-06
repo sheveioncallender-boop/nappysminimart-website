@@ -4,7 +4,7 @@ A red-and-gold community minimart storefront for La Romaine, Trinidad and Tobago
 
 - **Addon:** `nappys_website`
 - **Apps title:** Nappy’s Minimart — Website & Shop
-- **Version:** `19.0.1.2.0`
+- **Version:** `19.0.1.2.1`
 - **Branch:** `main`
 - **Required Odoo addon:** `website_sale` (Website/eCommerce and its standard dependencies)
 - **Phone / WhatsApp:** +1 868 488-8332 / 18684888332
@@ -107,3 +107,7 @@ The button uses the existing Create Product access gate and excludes minimal-rol
 Successful template/variant saves in POS or backend send ID-only invalidations through Odoo's existing private POS bus channels to active registers in the writer's allowed companies. Tills read fresh records under their own access rights, merge them through Odoo's model layer and persist them into the normal local cache. Notifications are coalesced into batches of up to 100 products. POS category saves also refresh category data. Failed updates remain queued and display a pending status; reconnect performs an automatic timestamp-based catch-up using Odoo's cached catalogue watermark. This does not reload the POS, clear its storage, validate an order, close a session, or automatically reprice an existing order line. Website/backend requests see the same saved Odoo record; an already-open website/backend page still follows its normal refresh behaviour. Separate changes to pricelist rules, tax definitions or physical stock are outside the product-save notification scope.
 
 Deploy: pull `main` in CloudPepper, then upgrade `nappys_website`. Finish any in-progress payment and reload each POS window to load the new assets. Do not clear the POS database or close active sessions just to install this interface update. Run `node --test scripts/test_catalog.mjs scripts/test_catalog_sync.mjs scripts/test_drawer.mjs` before deployment. Verify one reversible product edit, a discarded edit and delivery to a second POS in the deployed instance before relying on the new workflow.
+
+## POS card prices and save correction — 19.0.1.2.1
+
+Product cards show a prominent currency-formatted unit price using Odoo’s current order pricelist, fiscal position and tax display setting. Configurable items show the base price until options are chosen. This is display-only; normal selling and existing order prices are unchanged. Notification routing now searches stored session relations because Odoo 19 current_session_id is not SQL-searchable.

@@ -12,6 +12,11 @@
         </xpath>
     </t>
     <t t-name="nappys_website.ProductEditing" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//ProductCard" position="inside">
+            <t t-set-slot="quantityButtons">
+                <div class="nappys-card-price" t-esc="nappysCardPrice(product)"/>
+            </t>
+        </xpath>
         <xpath expr="//div[hasclass('rightpane')]" position="attributes">
             <attribute name="t-att-data-nappys-editing">state.nappysEditing ? 'true' : 'false'</attribute>
         </xpath>

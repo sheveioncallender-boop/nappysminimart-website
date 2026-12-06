@@ -15,7 +15,9 @@ class PosConfig(models.Model):
             return
         configs = self.sudo().search([
             ('company_id', 'in', self.env.companies.ids),
-            ('current_session_id.state', 'in', ['opening_control', 'opened', 'closing_control']),
+            # current_session_id is computed/non-stored in Odoo 19 and cannot
+            # be traversed in a SQL domain. Search the stored inverse relation.
+            ('session_ids.state', 'in', ['opening_control', 'opened', 'closing_control']),
         ])
         ids = sorted(set(template_ids))
         for config in configs:
