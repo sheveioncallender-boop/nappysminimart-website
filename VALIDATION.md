@@ -5,7 +5,7 @@
 - Live full product form save succeeded for Carnation Evaporated Milk. Changed its colour from automatic to red, observed the second register change from tone 4 to 1 without reload, then restored automatic and observed tone 4 again.
 - Normal selling mode added the same item at TT$13.00, matching its visible card price. Removed the test line completely without validating a sale.
 - The six duplicate registers were archived through native Odoo. The empty session closed at zero; the other duplicate closed at the user-confirmed TT$1,008.50 with zero difference. Configuration 1 remains active; previous sales are retained.
-- A live photo/card check showed the deployment still using the earlier multiply/crop style and a TT$250.00 label wrapping its final digit. 19.0.1.2.2 contains the white/contain photo style and currency-boundary price wrapping. Live verification of this final visual polish is pending deployment.
+- A live photo/card check showed the deployment still using the earlier multiply/crop style and a TT$250.00 label wrapping its final digit. 19.0.1.2.2 contains the white/contain photo style and currency-boundary price wrapping. Version 19.0.1.2.2 was subsequently verified live: the Lays photo loads on white with object-fit contain and normal blending; TT$250.00 wraps only between currency and amount, with all digits together. The dashboard shows exactly one active register. POS left in normal selling mode with an empty test draft.
 
 ## Live follow-up — 6 December 2026 (19.0.1.2.1)
 
