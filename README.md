@@ -4,7 +4,7 @@ A red-and-gold community minimart storefront for La Romaine, Trinidad and Tobago
 
 - **Addon:** `nappys_website`
 - **Apps title:** Nappy’s Minimart — Website & Shop
-- **Version:** `19.0.1.2.3`
+- **Version:** `19.0.1.2.4`
 - **Branch:** `main`
 - **Required Odoo addon:** `website_sale` (Website/eCommerce and its standard dependencies)
 - **Phone / WhatsApp:** +1 868 488-8332 / 18684888332
@@ -92,7 +92,7 @@ Hide the telephone line and Powered by Odoo on POS receipts only. Company contac
 
 ## USB drawer button — 19.0.1.1.0
 
-Adds **Open Drawer** to the native POS header and **Drawer setup** to the menu. Uses QZ Tray on the Windows till to send a raw ESC/POS drawer pulse to the selected USB printer without creating a sale or printing a receipt. QZ's normal permission prompts remain enabled. The approved receipt layout is unchanged.
+Adds **Open Drawer** to the native POS header and **Drawer setup** to the menu. Uses QZ Tray on the Windows till to send a raw ESC/POS drawer pulse to the selected USB printer without creating a sale or printing a receipt. Version 19.0.1.2.4 adds signed requests and one-time Windows trust setup. The approved receipt layout is unchanged.
 
 Pull and upgrade `nappys_website`, then follow [USB drawer setup](docs/USB-DRAWER-SETUP.md). The physical drawer must be tested at the till; the cloud browser cannot reach its USB hardware. Run adapter checks with `node --test scripts/test_drawer.mjs`.
 
@@ -119,3 +119,11 @@ Product photos use a plain white background and object-fit contain, without tint
 ### Native POS tax selectors — 19.0.1.2.3
 
 Loads Odoo’s existing account many2many_tax_tags widget in the POS asset bundle. Sales Taxes and Purchase Taxes retain their native compact tag selector and Search More behaviour instead of falling back to full relation tables. No tax values, domains, company filters, permissions or tax calculations are changed.
+
+### Signed QZ drawer requests — 19.0.1.2.4
+
+Ports Suzi's signed drawer setup to Nappy's existing module and Xprinter XP-58IIL. The server generates a database-specific identity, keeps its private key outside the addon, and signs only printer enumeration and a single approved drawer pulse for an authorized open register. A signed request failure never falls back to an anonymous print request. No receipt, payment or product behaviour changes.
+
+After pulling and upgrading, an Odoo administrator downloads the instance-generated Windows ZIP from `/nappys-qz/windows-setup`. Install it once on the till, restart QZ Tray, refresh POS and remember/allow **Nappy's Minimart Drawer**. The installer checks the certificate fingerprint and refuses to overwrite a different QZ trust certificate. See [USB drawer setup](docs/USB-DRAWER-SETUP.md) for deployment, backup and renewal instructions.
+
+Checks: `python scripts/test_qz_signing.py`, `node --test scripts/test_qz_signing.mjs scripts/test_drawer.mjs`, and `python scripts/validate_module.py`. The QZ integration test uses the actual vendored client and verifies server signatures with temporary test keys; no hardware is contacted.

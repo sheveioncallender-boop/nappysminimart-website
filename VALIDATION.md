@@ -1,5 +1,13 @@
 # Validation — 26 November 2026
 
+## Signed drawer requests — 19.0.1.2.4 (6 December 2026)
+
+- Ported the deployed Suzi signing implementation to Nappy's existing addon and XP-58 queue; kept the current drawer pulse, printer selection, receipt and payment flow.
+- Eight Python tests passed: allowed requests, queue matching, rejection of arbitrary operations/content/options, timestamp checks, concurrent identity creation, private-key permissions, certificate/signature verification, register/company/role restrictions, site restriction and administrator-only ZIP generation.
+- Eight JavaScript tests passed, including the existing five adapter checks and three tests against the actual vendored QZ client. Printer enumeration and both drawer pins produced signatures verified with the generated test certificate. Rejected signing requests sent no print payload; certificate errors sent no anonymous connection request.
+- Structural Python/XML/asset validation and whitespace checks passed. SCSS compilation was skipped because libsass is absent; no stylesheet changed.
+- Deployment, live Odoo controller checks, Windows enrollment and physical drawer operation remain pending. Test identities were temporary and never published.
+
 ## POS tax selector correction — 19.0.1.2.3
 
 - Reproduced the display issue in the live Cheese product editor: both tax fields fell back to large relation tables. Discarded the inspection; no product tax values changed.

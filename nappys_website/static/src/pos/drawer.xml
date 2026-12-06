@@ -14,7 +14,7 @@
     <t t-name="nappys_website.DrawerSetup">
         <Dialog title="'Drawer setup — this till'" size="'md'">
             <p>Keep QZ Tray running on this computer, then connect and select your USB Xprinter.</p>
-            <p class="text-muted">QZ may ask permission to connect or send a drawer command. This setup keeps those prompts enabled.</p>
+            <p class="text-muted">After installing the Windows till setup, select Remember this decision and Allow when QZ identifies Nappy's Minimart Drawer.</p>
             <button class="btn btn-secondary mb-3" t-on-click="findPrinters" t-att-disabled="state.busy">
                 <t t-if="state.busy">Connecting…</t><t t-else="">Connect and find printers</t>
             </button>

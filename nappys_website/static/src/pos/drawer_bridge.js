@@ -30,8 +30,8 @@ export class DrawerBridge {
             return;
         }
         if (!this.connecting) {
-            // Use QZ's normal local, secure websocket and permission prompts.
-            // Never change trust settings or use a remote print host.
+            // Signing is configured before connecting to QZ's local secure
+            // websocket. QZ still validates the till's enrolled identity.
             this.connecting = this.qz.websocket.connect({ retries: 0 }).finally(() => {
                 this.connecting = null;
             });

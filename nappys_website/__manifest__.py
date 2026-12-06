@@ -1,12 +1,13 @@
 {
     'name': 'Nappy’s Minimart — Website & Shop',
-    'version': '19.0.1.2.3',
+    'version': '19.0.1.2.4',
     'summary': 'Community minimart website, live Odoo shop and red-and-gold branding',
     'category': 'Website/eCommerce',
     'author': 'Spxcorp Limited',
     'website': 'https://spxcorp.net',
     'license': 'LGPL-3',
     'depends': ['website_sale', 'point_of_sale'],
+    'external_dependencies': {'python': ['cryptography']},
     'data': [
         'views/settings.xml', 'views/layout.xml', 'views/commerce.xml',
         'data/categories.xml', 'data/pages.xml', 'views/pos_display.xml',
@@ -18,6 +19,7 @@
             # original widget for both tax fields in the full POS editor.
             'account/static/src/components/many2x_tax_tags/many2x_tax_tags.js',
             'nappys_website/static/src/pos/drawer_bridge.js',
+            'nappys_website/static/src/pos/qz_signing.js',
             'nappys_website/static/src/pos/drawer.js',
             'nappys_website/static/src/pos/drawer.xml',
             'nappys_website/static/src/pos/catalog_palette.js',
