@@ -60,11 +60,12 @@
             border: 1px solid #b88b94;
             border-radius: 5px;
             text-align: center;
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 800;
             line-height: 1.25;
             white-space: normal;
-            overflow-wrap: anywhere;
+            overflow-wrap: normal;
+            word-break: normal;
         }
         &:has(.product-cart-qty) .nappys-card-price { margin-bottom: 2rem; }
         &:focus-visible { outline: 3px solid #8c1028; outline-offset: 2px; }

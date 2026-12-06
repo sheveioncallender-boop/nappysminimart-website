@@ -1,5 +1,12 @@
 # Validation — 26 November 2026
 
+## Live verification — 19.0.1.2.1, with visual polish in 19.0.1.2.2
+
+- Live full product form save succeeded for Carnation Evaporated Milk. Changed its colour from automatic to red, observed the second register change from tone 4 to 1 without reload, then restored automatic and observed tone 4 again.
+- Normal selling mode added the same item at TT$13.00, matching its visible card price. Removed the test line completely without validating a sale.
+- The six duplicate registers were archived through native Odoo. The empty session closed at zero; the other duplicate closed at the user-confirmed TT$1,008.50 with zero difference. Configuration 1 remains active; previous sales are retained.
+- A live photo/card check showed the deployment still using the earlier multiply/crop style and a TT$250.00 label wrapping its final digit. 19.0.1.2.2 contains the white/contain photo style and currency-boundary price wrapping. Live verification of this final visual polish is pending deployment.
+
 ## Live follow-up — 6 December 2026 (19.0.1.2.1)
 
 - Version 19.0.1.2.0 upgraded successfully on Nappy’s. Coloured cards, explicit edit mode, full native form tabs and discard verified in the live POS. No sale was validated.

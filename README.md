@@ -4,7 +4,7 @@ A red-and-gold community minimart storefront for La Romaine, Trinidad and Tobago
 
 - **Addon:** `nappys_website`
 - **Apps title:** Nappy’s Minimart — Website & Shop
-- **Version:** `19.0.1.2.1`
+- **Version:** `19.0.1.2.2`
 - **Branch:** `main`
 - **Required Odoo addon:** `website_sale` (Website/eCommerce and its standard dependencies)
 - **Phone / WhatsApp:** +1 868 488-8332 / 18684888332
@@ -111,3 +111,7 @@ Deploy: pull `main` in CloudPepper, then upgrade `nappys_website`. Finish any in
 ## POS card prices and save correction — 19.0.1.2.1
 
 Product cards show a prominent currency-formatted unit price using Odoo’s current order pricelist, fiscal position and tax display setting. Configurable items show the base price until options are chosen. This is display-only; normal selling and existing order prices are unchanged. Notification routing now searches stored session relations because Odoo 19 current_session_id is not SQL-searchable.
+
+### Photo and narrow-card polish — 19.0.1.2.2
+
+Product photos use a plain white background and object-fit contain, without tinting or cropping. Price labels may wrap between currency and amount, never through individual digits.

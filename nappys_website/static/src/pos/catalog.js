@@ -45,7 +45,9 @@ patch(ProductScreen.prototype, {
         const price = details
             ? details[this.pos.config.iface_tax_included === "total" ? "total_included" : "total_excluded"]
             : product.getPrice(options.overridedValues.pricelist, 1);
-        return this.env.utils.formatCurrency(price);
+        // Allow wrapping between the currency label and amount, never through
+        // the last digit on a narrow card (Odoo uses a non-breaking space).
+        return this.env.utils.formatCurrency(price).replace(/\u00a0/g, " ");
     },
     getProductImage(product) {
         // Odoo already loads image_128 as a size/false flag. Do not show the

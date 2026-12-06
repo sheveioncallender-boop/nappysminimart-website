@@ -142,4 +142,6 @@ test('card prices follow native tax/pricelist context, single variants and combo
     assert.equal(screen.nappysCardPrice(multiVariant), 'TTD$ 0.00');
     const combo = { type: 'combo', getComboTaxDetails: () => ({ total_excluded: 12345.67 }) };
     assert.equal(screen.nappysCardPrice(combo), 'TTD$ 12345.67');
+    screen.env.utils.formatCurrency = value => `TTD$\u00a0${value.toFixed(2)}`;
+    assert.equal(screen.nappysCardPrice(combo), 'TTD$ 12345.67');
 });
