@@ -1,5 +1,15 @@
 # Validation — 26 November 2026
 
+## POS catalogue update — 6 December 2026 (19.0.1.2.0)
+
+- Inspected the signed-in live POS, Create Product form, long-press product information and native Edit Product dialog. Inspection draft line removed; no sale validated or product edit saved.
+- 16 local JavaScript tests passed: normal click/scanner dispatch, edit-mode guards, variant-to-template selection, customer/discount scan isolation, offline/access restrictions, editor locking, stable colours, batched/coalesced refreshes, retry retention and the existing QZ drawer adapter.
+- All three catalogue template extensions matched their Odoo 19 source targets and compiled using Odoo's bundled Owl runtime. Catalogue SCSS compiled using Dart Sass. Addon Python/XML/manifest/asset checks passed.
+- New Odoo transaction tests cover full product view resolution and product/variant notifications after successful writes. These require an Odoo test database and have not run in this workspace.
+- Deployment, full native form widget compatibility, cross-till bus delivery, reconnect catch-up and save/discard behaviour still require verification on the installed version. This update does not claim that an already-open website/backend page redraws automatically; those retain native refresh behaviour.
+
+Commands: `node --test scripts/test_catalog.mjs scripts/test_catalog_sync.mjs scripts/test_drawer.mjs`; `python scripts/validate_module.py`.
+
 ## Passed locally
 
 - Python syntax for all addon and test files.

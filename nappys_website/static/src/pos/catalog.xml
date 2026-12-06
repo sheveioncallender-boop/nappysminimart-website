@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="nappys_website.ProductCardColour" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//article" position="attributes">
+            <attribute name="t-att-data-nappys-tone">nappysTone</attribute>
+        </xpath>
+    </t>
+    <t t-name="nappys_website.CategoryColour" t-inherit="point_of_sale.CategorySelector" t-inherit-mode="extension">
+        <xpath expr="//button" position="attributes">
+            <attribute name="t-att-data-nappys-tone">nappysCategoryTone(category)</attribute>
+            <attribute name="t-att-aria-pressed">isAncestorOrSelected(category) ? 'true' : 'false'</attribute>
+        </xpath>
+    </t>
+    <t t-name="nappys_website.ProductEditing" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('rightpane')]" position="attributes">
+            <attribute name="t-att-data-nappys-editing">state.nappysEditing ? 'true' : 'false'</attribute>
+        </xpath>
+        <xpath expr="//CategorySelector" position="before">
+            <div class="nappys-catalog-toolbar d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-2">
+                <div>
+                    <strong t-if="state.nappysEditing">Editing products</strong>
+                    <strong t-else="">Products</strong>
+                    <div t-if="state.nappysEditing" class="nappys-catalog-help" role="status">Search, tap or scan an item to edit its full details.</div>
+                    <div t-else="" class="nappys-catalog-help">Tap an item to add it to the sale.</div>
+                    <div t-if="pos.nappysCatalogStatus === 'pending'" class="nappys-catalog-help text-danger" role="status">Catalogue update pending — reconnect to refresh.</div>
+                    <div t-elif="pos.nappysCatalogStatus === 'updating'" class="nappys-catalog-help" role="status">Updating products…</div>
+                </div>
+                <button t-if="nappysCanEdit || state.nappysEditing"
+                    class="btn nappys-edit-products text-nowrap"
+                    t-att-class="state.nappysEditing ? 'btn-primary' : 'btn-outline-primary'"
+                    t-att-disabled="!state.nappysEditing and pos.data.network.offline"
+                    t-att-aria-pressed="state.nappysEditing ? 'true' : 'false'"
+                    t-on-click="nappysToggleEditing">
+                    <i t-att-class="state.nappysEditing ? 'fa fa-check me-2' : 'fa fa-pencil me-2'" aria-hidden="true"/>
+                    <t t-if="state.nappysEditing">Done editing</t>
+                    <t t-else="">Edit products</t>
+                </button>
+            </div>
+        </xpath>
+    </t>
+</templates>

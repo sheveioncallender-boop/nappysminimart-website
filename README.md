@@ -4,7 +4,7 @@ A red-and-gold community minimart storefront for La Romaine, Trinidad and Tobago
 
 - **Addon:** `nappys_website`
 - **Apps title:** Nappy’s Minimart — Website & Shop
-- **Version:** `19.0.1.0.0`
+- **Version:** `19.0.1.2.0`
 - **Branch:** `main`
 - **Required Odoo addon:** `website_sale` (Website/eCommerce and its standard dependencies)
 - **Phone / WhatsApp:** +1 868 488-8332 / 18684888332
@@ -95,3 +95,15 @@ Hide the telephone line and Powered by Odoo on POS receipts only. Company contac
 Adds **Open Drawer** to the native POS header and **Drawer setup** to the menu. Uses QZ Tray on the Windows till to send a raw ESC/POS drawer pulse to the selected USB printer without creating a sale or printing a receipt. QZ's normal permission prompts remain enabled. The approved receipt layout is unchanged.
 
 Pull and upgrade `nappys_website`, then follow [USB drawer setup](docs/USB-DRAWER-SETUP.md). The physical drawer must be tested at the till; the cloud browser cannot reach its USB hardware. Run adapter checks with `node --test scripts/test_drawer.mjs`.
+
+## Coloured product panel and editing — 19.0.1.2.0
+
+The POS product panel uses pastel card backgrounds, dark labels, stronger borders and coloured category buttons. Existing product/category colour choices take priority. Uncoloured products inherit a stable category tint, or a stable per-product tint if uncategorised. This does not write colour values or categories into product records. Product names continue to wrap in full.
+
+**Edit products** above the product grid turns on an explicit editing mode. Search by name, reference or barcode (use **Search more** for products not yet loaded), then select an item; a product barcode scan also opens the editor. The complete native product form opens in a large dialog, with its installed-module tabs and normal product/stock actions. **Discard** leaves the product unchanged. **Done editing** returns to sales. The original Create Product option remains available.
+
+The button uses the existing Create Product access gate and excludes minimal-role cashiers; native field groups and server write permissions still apply. Editing requires a connection. If connectivity or access is lost while editing, clicks and scans are blocked from falling through into sales. Stock adjustments use Odoo's native stock actions, not direct quantity writes. Changing taxes on a product already present in this till's open orders retains the native quick-editor restriction.
+
+Successful template/variant saves in POS or backend send ID-only invalidations through Odoo's existing private POS bus channels to active registers in the writer's allowed companies. Tills read fresh records under their own access rights, merge them through Odoo's model layer and persist them into the normal local cache. Notifications are coalesced into batches of up to 100 products. POS category saves also refresh category data. Failed updates remain queued and display a pending status; reconnect performs an automatic timestamp-based catch-up using Odoo's cached catalogue watermark. This does not reload the POS, clear its storage, validate an order, close a session, or automatically reprice an existing order line. Website/backend requests see the same saved Odoo record; an already-open website/backend page still follows its normal refresh behaviour. Separate changes to pricelist rules, tax definitions or physical stock are outside the product-save notification scope.
+
+Deploy: pull `main` in CloudPepper, then upgrade `nappys_website`. Finish any in-progress payment and reload each POS window to load the new assets. Do not clear the POS database or close active sessions just to install this interface update. Run `node --test scripts/test_catalog.mjs scripts/test_catalog_sync.mjs scripts/test_drawer.mjs` before deployment. Verify one reversible product edit, a discarded edit and delivery to a second POS in the deployed instance before relying on the new workflow.
