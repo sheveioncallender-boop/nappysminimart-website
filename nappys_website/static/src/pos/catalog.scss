@@ -43,12 +43,17 @@
 
         .product-content { background: transparent !important; padding: .55rem; }
         .product-name { font-weight: 600; line-height: 1.3; }
-        .product-img { background: var(--nappys-tint); }
-        .product-img img { mix-blend-mode: multiply; }
+        .product-img { background: #fff; }
+        .product-img img {
+            background: #fff !important;
+            mix-blend-mode: normal;
+            object-fit: contain !important;
+        }
         .nappys-card-price {
             flex: 0 0 auto;
             margin: .15rem .45rem .5rem;
             align-self: center;
+            max-width: calc(100% - .9rem);
             padding: .3rem .35rem;
             background: #fff;
             color: #82172b;
