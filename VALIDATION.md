@@ -1,5 +1,12 @@
 # Validation — 26 November 2026
 
+## Price selected by default — 19.0.1.2.5 (7 December 2026)
+
+- Reproduced in the live POS: tapping 10 oz cups activated Qty; choosing Price then adding 1lb baking powder activated Qty again. Removed both inspection lines without payment or validation.
+- Checked Odoo 19 ProductScreen, OrderSummary and PosStore source. Product taps and barcode actions reach addLineToOrder; new lines and merged scan lines use selectOrderLine, as does clicking an existing line. Extended only this native selection method.
+- Six focused default-mode tests passed: selection without value changes, repeat/merge selection, manual mode choices, native price-access/role/combo/refund guards, deselection/background orders and failed native selection. Twelve existing catalog/editor/sync checks also passed.
+- Python/XML/asset-path validation and whitespace checks passed. No CSS changed. Live verification after CloudPepper pull/module upgrade remains pending.
+
 ## Signed drawer requests — 19.0.1.2.4 (6 December 2026)
 
 - Ported the deployed Suzi signing implementation to Nappy's existing addon and XP-58 queue; kept the current drawer pulse, printer selection, receipt and payment flow.

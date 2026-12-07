@@ -1,6 +1,6 @@
 {
     'name': 'Nappy’s Minimart — Website & Shop',
-    'version': '19.0.1.2.4',
+    'version': '19.0.1.2.5',
     'summary': 'Community minimart website, live Odoo shop and red-and-gold branding',
     'category': 'Website/eCommerce',
     'author': 'Spxcorp Limited',
@@ -26,6 +26,7 @@
             'nappys_website/static/src/pos/catalog_sync_queue.js',
             'nappys_website/static/src/pos/catalog_sync.js',
             'nappys_website/static/src/pos/catalog.js',
+            'nappys_website/static/src/pos/default_price.js',
             'nappys_website/static/src/pos/catalog.xml',
             'nappys_website/static/src/pos/catalog.scss',
         ],

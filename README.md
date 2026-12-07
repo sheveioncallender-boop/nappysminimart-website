@@ -4,7 +4,7 @@ A red-and-gold community minimart storefront for La Romaine, Trinidad and Tobago
 
 - **Addon:** `nappys_website`
 - **Apps title:** Nappy’s Minimart — Website & Shop
-- **Version:** `19.0.1.2.4`
+- **Version:** `19.0.1.2.5`
 - **Branch:** `main`
 - **Required Odoo addon:** `website_sale` (Website/eCommerce and its standard dependencies)
 - **Phone / WhatsApp:** +1 868 488-8332 / 18684888332
@@ -127,3 +127,11 @@ Ports Suzi's signed drawer setup to Nappy's existing module and Xprinter XP-58II
 After pulling and upgrading, an Odoo administrator downloads the instance-generated Windows ZIP from `/nappys-qz/windows-setup`. Install it once on the till, restart QZ Tray, refresh POS and remember/allow **Nappy's Minimart Drawer**. The installer checks the certificate fingerprint and refuses to overwrite a different QZ trust certificate. See [USB drawer setup](docs/USB-DRAWER-SETUP.md) for deployment, backup and renewal instructions.
 
 Checks: `python scripts/test_qz_signing.py`, `node --test scripts/test_qz_signing.mjs scripts/test_drawer.mjs`, and `python scripts/validate_module.py`. The QZ integration test uses the actual vendored client and verifies server signatures with temporary test keys; no hardware is contacted.
+
+### Default to Price on line selection — 19.0.1.2.5
+
+Selecting a normal sale line now highlights **Price** and clears the number buffer. This includes product-card taps, barcode scans (including repeated scans that merge) and selecting an existing line on the left. Qty and % still work when chosen; they are not forced back while typing. The next selected line defaults to Price again.
+
+The extension calls Odoo's native selection first and changes only the input mode. Price values, quantity increments, barcode processing, tax calculations and product master data are untouched. Cashiers without native price-control rights, minimal-role cashiers, combo lines and refunds retain the native default. Existing price-change restrictions still run when a price is entered.
+
+Deploy by pulling `main`, upgrading `nappys_website` to 19.0.1.2.5 and refreshing POS after completing the current payment. Test a product tap, repeated barcode scan, direct price entry and switching to Qty before trading. Offline checks: `node --test scripts/test_default_price.mjs`.
