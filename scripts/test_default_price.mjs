@@ -8,11 +8,11 @@ const source = (await readFile(new URL('../nappys_website/static/src/pos/default
 function harness() {
     const calls = [];
     const order = {
-        state: 'draft', isRefund: false, selected: null,
+        uuid: 'order-1', state: 'draft', isRefund: false, selected: null,
         selectOrderline(line) { this.selected = line; calls.push(['select', line]); },
         getSelectedOrderline() { return this.selected; },
     };
-    const line = { qty: 1, price_unit: 15, isPartOfCombo: () => false };
+    const line = { uuid: 'line-1', qty: 1, price_unit: 15, isPartOfCombo: () => false };
     class PosStore {
         // Odoo 19's native selection contract, with a sentinel return value.
         selectOrderLine(order, line) {
@@ -69,7 +69,7 @@ test('manual Qty and discount choices remain until another line is selected', ()
         assert.equal(pos.numpadMode, mode);
         assert.equal(pos.numberBuffer.value, '3');
     }
-    const second = { qty: 1, price_unit: 24, isPartOfCombo: () => false };
+    const second = { uuid: 'line-2', qty: 1, price_unit: 24, isPartOfCombo: () => false };
     pos.selectOrderLine(order, second);
     assert.equal(order.selected, second);
     assert.equal(pos.numpadMode, 'price');
@@ -99,7 +99,7 @@ test('deselection and background orders do not activate Price', () => {
     const { pos, order, line, calls } = harness();
     pos.selectOrderLine(order, null);
     assert.equal(pos.numpadMode, 'quantity');
-    const other = { ...order };
+    const other = { ...order, uuid: 'order-2' };
     pos.selectOrderLine(other, line);
     assert.equal(pos.numpadMode, 'quantity');
     assert.equal(calls.filter(c => c[0] === 'reset').length, 0);
@@ -111,4 +111,19 @@ test('failed native selection propagates without forcing a new mode', () => {
     assert.throws(() => pos.selectOrderLine(order, line), /Order locked/);
     assert.equal(pos.numpadMode, 'quantity');
     assert.equal(pos.numberBuffer.value, '99');
+});
+
+test('component proxy wrappers still select Price for the same order and line', () => {
+    const { pos, order, line } = harness();
+    // Owl component callers can hold different reactive wrappers for a record.
+    const componentOrder = new Proxy(order, {});
+    const componentLine = new Proxy(line, {});
+    order.getSelectedOrderline = () => new Proxy(order.selected, {});
+    assert.notEqual(componentOrder, pos.getOrder());
+    pos.selectOrderLine(componentOrder, componentLine);
+    assert.notEqual(order.getSelectedOrderline(), componentLine);
+    assert.equal(pos.numpadMode, 'price');
+    assert.equal(pos.numberBuffer.value, '');
+    assert.equal(line.qty, 1);
+    assert.equal(line.price_unit, 15);
 });

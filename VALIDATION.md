@@ -1,5 +1,12 @@
 # Validation — 26 November 2026
 
+## Existing-line selection correction — 19.0.1.2.6 (7 December 2026)
+
+- Upgraded 19.0.1.2.5 live. Product taps selected Price; entering 12 changed the sale-line price to TT$12 while quantity stayed one. Manual Qty entry worked. Native barcode debugger scans of Welch’s 041800354504 selected Price; repeat scans merged normally.
+- Existing-line clicks still selected Qty. The selection guard compared object identity, which is not stable across Owl reactive wrappers. Compare nonempty order/line UUIDs instead, retaining all draft/refund/price-rights/combo guards.
+- Added a regression using distinct Proxy wrappers for the same order and selected line. All 19 default-price/catalog/sync tests passed. Existing-line behavior on 19.0.1.2.6 still requires deployment and live verification.
+- Removed all test lines and left order 1002 empty. No payment or sale was validated; product master prices were not changed.
+
 ## Price selected by default — 19.0.1.2.5 (7 December 2026)
 
 - Reproduced in the live POS: tapping 10 oz cups activated Qty; choosing Price then adding 1lb baking powder activated Qty again. Removed both inspection lines without payment or validation.

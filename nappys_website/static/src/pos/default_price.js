@@ -9,11 +9,12 @@ patch(PosStore.prototype, {
         // Odoo calls this for product taps, scans, merged lines and selection
         // in the order summary. Change only the input mode, never the price.
         if (
-            order === this.getOrder() &&
+            order?.uuid &&
+            order.uuid === this.getOrder()?.uuid &&
             order?.state === "draft" &&
             !order.isRefund &&
-            line &&
-            order.getSelectedOrderline() === line &&
+            line?.uuid &&
+            order.getSelectedOrderline()?.uuid === line.uuid &&
             !line.refunded_orderline_id &&
             this.cashier &&
             this.cashier._role !== "minimal" &&
