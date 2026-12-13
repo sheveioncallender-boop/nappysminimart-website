@@ -4,7 +4,7 @@ A red-and-gold community minimart storefront for La Romaine, Trinidad and Tobago
 
 - **Addon:** `nappys_website`
 - **Apps title:** Nappy’s Minimart — Website & Shop
-- **Version:** `19.0.1.2.7`
+- **Version:** `19.0.1.2.8`
 - **Branch:** `main`
 - **Required Odoo addon:** `website_sale` (Website/eCommerce and its standard dependencies)
 - **Phone / WhatsApp:** +1 868 488-8332 / 18684888332
@@ -137,10 +137,10 @@ The extension calls Odoo's native selection first and changes only the input mod
 Deploy by pulling `main`, upgrading `nappys_website` to 19.0.1.2.6 and refreshing POS after completing the current payment. Test a product tap, repeated barcode scan, direct price entry and switching to Qty before trading. Offline checks: `node --test scripts/test_default_price.mjs`.
 
 
-### Clear Items in the left POS panel — 19.0.1.2.7
+### Clear Items in the left POS panel — 19.0.1.2.8
 
-A full-width **Clear Items** button appears above the keypad (also in the mobile cart). It is disabled when the basket is empty. **Clear Items** in the confirmation removes all current draft lines; **Keep Items** or closing the dialog leaves them intact. The existing draft, selected customer and pricelist remain. Odoo's native line removal handles combos, selection, totals and the empty-order note. Nothing is validated or paid, and product records are not deleted.
+A full-width **Clear Items** button appears above the keypad (also in the mobile cart). One click immediately removes all current draft lines with no confirmation dialog, as requested. The button is disabled when the basket is empty. The existing draft, selected customer and pricelist remain. Odoo's native line removal handles combos, selection, totals and the empty-order note. Nothing is validated or paid, and product records are not deleted.
 
-Orders with payments, refunds, preparation history or active quantity restrictions must use their normal Odoo controls. The action checks again after confirmation and stops if the current basket changed. It works independently of Qty/Price mode, retains the prior default-Price fix, and does not change receipt, drawer or product-editor behavior.
+Orders with payments, refunds, preparation history or active quantity restrictions must use their normal Odoo controls. Clearing is synchronous, uses only the selected order, and is protected against re-entry. It works independently of Qty/Price mode and retains the prior default-Price fix.
 
-Pull `main` in CloudPepper, upgrade `nappys_website` to **19.0.1.2.7**, then refresh POS after finishing the current payment. Verify Cancel and Confirm with an unpaid test basket, confirm the next product still defaults to Price, and leave the test basket empty without validating a sale.
+Pull `main` in CloudPepper, upgrade `nappys_website` to **19.0.1.2.8**, then refresh POS after finishing the current payment. Verify one click clears an unpaid test basket without a dialog, confirm the next product still defaults to Price, and leave the test basket empty without validating a sale.

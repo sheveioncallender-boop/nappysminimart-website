@@ -1,5 +1,12 @@
 # Validation — 26 November 2026
 
+## Immediate Clear Items — 19.0.1.2.8 (13 December 2026)
+
+- User confirmed upgrading and testing 19.0.1.2.7 live, then requested removal of the confirmation step.
+- Removed the confirmation and its asynchronous wait/snapshot logic. One click synchronously clears the current unpaid order through native line removal. Existing payment/refund/preparation/quantity/sync guards remain.
+- Eight Clear Items tests and 19 existing price-default/catalog/sync tests passed (27 total), including immediate no-dialog removal, empty/repeat clicks, re-entry, combos, protected orders and native errors/refusals. Structural validation passed; no template or CSS changes.
+- Live verification of 19.0.1.2.8 awaits deployment; the user's live confirmation applies to 19.0.1.2.7.
+
 ## Clear Items — 19.0.1.2.7 (13 December 2026)
 
 - Signed in to Nappy's live backend and opened its existing register. Inspected the left panel; order 4001 was empty. No items, payments, sales or cash counts were changed during inspection.

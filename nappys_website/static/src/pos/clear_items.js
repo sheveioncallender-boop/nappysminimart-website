@@ -3,13 +3,6 @@
 import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
-import { ask } from "@point_of_sale/app/utils/make_awaitable_dialog";
-
-function lineSnapshot(order) {
-    return JSON.stringify(order.lines.map((line) => [
-        line.uuid, line.qty, line.price_unit, line.discount,
-    ]));
-}
 
 patch(ProductScreen.prototype, {
     setup() {
@@ -42,7 +35,7 @@ patch(ProductScreen.prototype, {
         return false;
     },
 
-    async nappysClearItems() {
+    nappysClearItems() {
         if (this.state.nappysClearingItems) return;
         const order = this.currentOrder;
         if (!order?.lines.length) return;
@@ -53,31 +46,7 @@ patch(ProductScreen.prototype, {
         }
         this.state.nappysClearingItems = true;
         try {
-            const originalLines = lineSnapshot(order);
             this.numberBuffer.reset();
-            const confirmed = await ask(this.dialog, {
-                title: _t("Clear all items?"),
-                body: _t("Remove all %s item lines from the current order? The customer stays selected. Choose Keep Items to leave the order unchanged.", order.lines.length),
-                confirmLabel: _t("Clear Items"),
-                cancelLabel: _t("Keep Items"),
-            });
-            if (!confirmed) return;
-
-            // Recheck after the dialog: never clear a different order, changed
-            // basket, or an order which received payment while it was open.
-            if (
-                this.currentOrder?.uuid !== order.uuid ||
-                lineSnapshot(order) !== originalLines
-            ) {
-                this.notification.add(_t("The order changed. Review its items and press Clear Items again."), { type: "warning" });
-                return;
-            }
-            const changedBlock = this.nappysClearItemsBlocked(order);
-            if (changedBlock) {
-                this.notification.add(changedBlock, { type: "warning" });
-                return;
-            }
-
             order.assertEditable();
             // Keep the same draft and customer. Native removal handles combos,
             // linked lines, totals, selection and clearing an empty order note.

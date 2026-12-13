@@ -29,43 +29,32 @@ function harness() {
         Object.setPrototypeOf(extension, Object.create(Object.getPrototypeOf(target), Object.getOwnPropertyDescriptors(target)));
         Object.defineProperties(target, Object.getOwnPropertyDescriptors(extension));
     };
-    let answer = async () => true;
     new Function('patch', 'ProductScreen', '_t', 'ask', source)(
         patch, ProductScreen, (s, ...args) => args.reduce((s, a) => s.replace('%s', a), s),
-        async (_, props) => { prompts.push(props); return answer(); },
+        () => { prompts.push('unexpected dialog'); throw Error('Clear Items must not open a dialog'); },
     );
     const screen = new ProductScreen();
     screen.pos = pos;
     screen.setup();
-    screen.dialog = {};
+    screen.dialog = { add() { prompts.push('unexpected dialog'); throw Error('Clear Items must not open a dialog'); } };
     screen.notification = { add: (...args) => notices.push(args) };
     screen.numberBuffer = { value: '99', reset() { this.value = ''; } };
-    return { screen, order, customer, pos, removed, notices, prompts, setAnswer: fn => { answer = fn; } };
+    return { screen, order, customer, pos, removed, notices, prompts };
 }
 
-test('one confirmation clears all lines in Price mode and preserves order/customer', async () => {
+test('one click immediately clears all lines without a dialog and preserves order/customer', () => {
     const h = harness();
     h.pos.numpadMode = 'price';
-    await h.screen.nappysClearItems();
+    h.screen.nappysClearItems();
     assert.deepEqual(h.removed, ['line-1', 'line-2', 'line-3']);
     assert.equal(h.order.lines.length, 0);
     assert.equal(h.pos.order, h.order);
     assert.equal(h.order.partner_id, h.customer);
     assert.equal(h.order.state, 'draft');
     assert.equal(h.screen.numberBuffer.value, '');
-    assert.equal(h.prompts.length, 1);
-    assert.equal(h.prompts[0].confirmLabel, 'Clear Items');
+    assert.equal(h.prompts.length, 0);
     assert.equal(h.screen.state.nappysClearingItems, false);
     assert.equal(h.screen.state.nappysEditing, false);
-});
-
-test('Keep Items or closing the dialog preserves every line', async () => {
-    for (const answer of [false, undefined]) {
-        const h = harness(); h.setAnswer(async () => answer);
-        await h.screen.nappysClearItems();
-        assert.equal(h.order.lines.length, 3);
-        assert.equal(h.removed.length, 0);
-    }
 });
 
 test('empty basket is a no-op', async () => {
@@ -97,33 +86,6 @@ test('paid, payment-in-progress, refund, restricted, syncing and prepared orders
     }
 });
 
-test('switching orders or changing a line during confirmation clears neither basket', async () => {
-    for (const change of [
-        h => { h.pos.order = { ...h.order, uuid: 'order-2' }; },
-        h => { h.order.lines[0].qty++; },
-        h => { h.order.lines[0].price_unit++; },
-        h => { h.order.lines.push({ uuid: 'new', qty: 1 }); },
-    ]) {
-        const h = harness(); h.setAnswer(async () => { change(h); return true; });
-        await h.screen.nappysClearItems();
-        assert.equal(h.removed.length, 0);
-        assert.equal(h.notices.length, 1);
-    }
-});
-
-test('payment, locks and permissions are rechecked after confirmation', async () => {
-    for (const change of [
-        h => { h.order.payment_ids.push({ amount: 5 }); },
-        h => { h.order.state = 'paid'; },
-        h => { h.pos.disallowLineQuantityChange = () => true; },
-    ]) {
-        const h = harness(); h.setAnswer(async () => { change(h); return true; });
-        await h.screen.nappysClearItems();
-        assert.equal(h.removed.length, 0);
-        assert.equal(h.notices.length, 1);
-    }
-});
-
 test('combo children removed by native cascade are not removed a second time', async () => {
     const h = harness(); h.order.lines[1].combo_parent_id = 'line-1';
     await h.screen.nappysClearItems();
@@ -131,13 +93,22 @@ test('combo children removed by native cascade are not removed a second time', a
     assert.equal(h.order.lines.length, 0);
 });
 
-test('double taps open only one dialog', async () => {
-    const h = harness(); let resolve;
-    h.setAnswer(() => new Promise(r => { resolve = r; }));
-    const first = h.screen.nappysClearItems();
-    await h.screen.nappysClearItems();
-    assert.equal(h.prompts.length, 1);
-    resolve(true); await first;
+test('repeat clicks after clearing are harmless', () => {
+    const h = harness();
+    h.screen.nappysClearItems();
+    h.screen.nappysClearItems();
+    assert.equal(h.removed.length, 3);
+    assert.equal(h.prompts.length, 0);
+});
+
+test('a click during a clear does not re-enter native removal', () => {
+    const h = harness();
+    const remove = h.order.removeOrderline.bind(h.order);
+    h.order.removeOrderline = line => {
+        h.screen.nappysClearItems();
+        return remove(line);
+    };
+    h.screen.nappysClearItems();
     assert.equal(h.removed.length, 3);
 });
 
@@ -151,7 +122,7 @@ test('native refusal preserves remaining lines and reports an incomplete clear',
 
 test('native errors propagate and release the button', async () => {
     const h = harness(); h.order.assertEditable = () => { throw Error('Order locked'); };
-    await assert.rejects(h.screen.nappysClearItems(), /Order locked/);
+    assert.throws(() => h.screen.nappysClearItems(), /Order locked/);
     assert.equal(h.removed.length, 0);
     assert.equal(h.screen.state.nappysClearingItems, false);
 });
