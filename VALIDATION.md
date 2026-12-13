@@ -1,5 +1,13 @@
 # Validation — 26 November 2026
 
+## Clear Items — 19.0.1.2.7 (13 December 2026)
+
+- Signed in to Nappy's live backend and opened its existing register. Inspected the left panel; order 4001 was empty. No items, payments, sales or cash counts were changed during inspection.
+- Added a full-width Clear Items button above the native keypad, with Odoo's confirmation dialog. Calls native removeOrderline on the same draft; preserves customer and pricelist. Guards payments/refunds, quantity restrictions, preparation and syncing, and rechecks the order after the confirmation.
+- Ten new behavioral tests passed, including cancel/close, empty cart, native cascades, double taps, order/line changes during confirmation, payment and permission changes, and native errors/refusals. All 19 existing price-default/catalog/sync tests passed (29 total).
+- XML inheritance matched exactly one native Numpad in the shared desktop/mobile left panel. Python/XML/asset-path and whitespace checks passed. No CSS changed.
+- CloudPepper pull, module upgrade and live Clear Items confirmation/cancel tests remain pending. This is not a claim of completed production deployment.
+
 ## Existing-line selection correction — 19.0.1.2.6 (7 December 2026)
 
 - Upgraded 19.0.1.2.5 live. Product taps selected Price; entering 12 changed the sale-line price to TT$12 while quantity stayed one. Manual Qty entry worked. Native barcode debugger scans of Welch’s 041800354504 selected Price; repeat scans merged normally.
